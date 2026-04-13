@@ -1,38 +1,256 @@
-.App {
+.app {
+  display: flex; /* sidebar or main content ko side by side rkhne ke liye flexbox ka use */
+  font-family: Arial;
+}
+
+.sidebar {
+  width: 300px;
+  height: 100vh;
+  background: #1a0211;
+  color: white;
+  padding: 20px;
+}
+
+.sidebar ul {
+  list-style: none; /* default list styling remove krne ke liye*/
+  padding: 0;
+}
+
+.sidebar li {
+  margin: 15px 0;
+  cursor: pointer; /* cursor pointer se user ko pata chale ke yeh clickable hai */
+}
+
+.main {
+  flex: 1; /* main content ko available space lene ke liye */
+  display: flex;
+  
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between; /* navbar ke items ko left or right side rkhne ke liye */
+  align-items: center;
+  padding: 20px 30px;
+  width: 100%;
+  font-size: larger;
+  box-sizing: border-box; /* padding ko total width mein include krne ke liye */
+}
+
+.dashboard {
+  display: flex; /* modern layout bnny ka asan tarika jb mujhy sidebar or main content ko responsive rkhna ho*/
+  gap: 20px;
+  font-size: 20px;
+}
+
+.card {
+  background: #ecf0f1;
+  padding: 20px;
+  border-radius: 10px;
+  width: 150px;
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.search-input {
+  background-color: #2a2a2a;
+  border: 1px solid #444;
+  border-radius: 8px;
+  padding: 10px 15px;
+  color: white;
+  width: 250px;
+  outline: none;
+  transition: border-color 0.3s ease;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.search-input:focus {
+  border-color: #1a0211
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.search-container{
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+  flex-direction: column; /* search input or search query ko vertical rkhne ke liye */
+  align-items: flex-end; /* search input ko right side rkhne ke liye */
+}
+
+.app {
+  display: flex;
+}
+
+.main-content {
+  flex: 1;
+  padding: 20px;
+  background-color: #f5f6fa;
+}
+
+.sidebar {
+  width: 200px;
+  text-decoration: none;
+  background-color: #1a0211;
+  color: white;
+  padding: 20px;
+  display: block;
+}
+
+/* Styling for all sidebar links */
+.sidebar ul li a {
+  text-decoration: none;
+  color: white;
+  display: block;
+  padding: 10px;
+  border-radius: 5px;
+  transition: 0.3s;
+}
+
+/*********** Styling for the active link only ************/
+.sidebar ul li a.active {
+  background-color: #303a40; 
+  font-weight: bold;
+}
+
+/***************** Hover effect*******************/
+.sidebar ul li a:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/************************************users list*********************************/
+.userh2{
+  margin-top: 0px;
+  font-size: 30px;
+}
+
+.userSearchbar{
+  width: 300px;
+  padding: 10px;
+  margin-bottom: 20px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 20px;
+}
+
+/*********** Styling for the ACTIVE link only ************/
+.userSearchbar:focus {
+  border-color: #1a0211;
+  outline: none;
+}
+
+.userSearchbar:hover {
+  border-color: #1a0211;
+}
+
+
+.userTable {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.table-container {
+  max-width: 60%;
+  margin: 20px 0;
+  padding: 0 20px;
+  margin-left: 20px 0;
+
+}
+
+thead, td {
+  padding: 10px;
+  text-align: center;
+  border-bottom: 1px solid #ccc;
+  border-right: 1px solid #555;
+
+}
+
+thead {
+  background-color: #2d2d37;
+  color: #d1d1d1;
+  text-align: center;
+  border-bottom: 2px solid #505060;
+  padding: 16px;
+  font-size: 20px;
+  text-transform: uppercase;
+  
+}
+
+tr:hover {
+  background-color: #f1f1f1;
+  cursor: pointer;
+}
+
+td {
+  padding: 14px 16px;
+  text-align: center;
+  border-bottom: 1px solid #ddd;
+  font-size: 20px;
+}
+
+.filterMale {
+  color: white;
+  background-color: #2a2f31;
+}
+
+.filterMale:hover {
+  background-color: #1a0211;
   color: white;
 }
 
-.App-link {
-  color: #61dafb;
+.filterFemale {
+  color: white;
+  background-color: #2a2f31;
+}
+.filterFemale:hover {
+  background-color: #1a0211;
+  color: white;
+}
+.filterAll {
+  color: white;
+  background-color: #2a2f31;
+}
+.filterAll:hover {
+  background-color: #1a0211;
+  color: white;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.userFilter, .filterAll, .filterMale, .filterFemale {
+  width: 120px;
+  padding: 10px;
+  margin-bottom: 20px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 20px;
+}
+
+/*********** Styling for the ACTIVE link only ************/
+.userFilter:focus, .filterAll:focus, .filterMale:focus, .filterFemale:focus {
+  border-color: #1a0211;
+  outline: none;
+}
+.userFilter:hover, .filterAll:hover, .filterMale:hover, .filterFemale:hover {
+  border-color: #1a0211;
+}
+
+.filterGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-left: 20px;
+  margin-bottom: 20px;
+}
+
+.userSearchbar, .userFilter {
+  width: 300px;
+  padding: 5px;
+}
+
+.userTable th, .userTable td {
+  padding: 15px 20px;
+};
+
+.userTable thead {
+  background-color: #2c2c2c;
+}
+
+.userTable td {
+  border-bottom: 1px solid #3d3d3d;
 }
